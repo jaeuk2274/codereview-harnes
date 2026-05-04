@@ -1,0 +1,270 @@
+general:
+  - id: GEN-001
+    rule: 함수는 단일 책임 원칙을 따른다. 50줄을 넘으면 분리를 검토한다.
+    stacks: [all]
+  - id: GEN-002
+    rule: 매직 넘버를 사용하지 않는다. 상수로 선언한다.
+    stacks: [all]
+  - id: GEN-003
+    rule: 에러 핸들링은 발생 지점에서 처리한다. 호출자에게 무조건 위임하지 않는다.
+    stacks: [all]
+  - id: GEN-004
+    rule: 함수/변수명은 동작을 명확히 드러낸다. 축약어보다 서술적 이름을 우선한다.
+    stacks: [all]
+  - id: GEN-005
+    rule: 커밋 단위는 하나의 논리적 변경사항으로 유지한다. 관련 없는 변경은 별도 커밋으로 분리한다.
+    stacks: [all]
+  - id: GEN-006
+    rule: 테스트 코드는 실제 코드와 동일한 품질 기준을 적용한다. 테스트 내부에서도 매직 넘버·중복 로직을 허용하지 않는다.
+    stacks: [all]
+  - id: GEN-007
+    rule: 삭제된 코드는 주석으로 남기지 않는다. 버전 관리를 신뢰하고 완전히 제거한다.
+    stacks: [all]
+  - id: GEN-008
+    rule: 공개 API(public 함수, 엔드포인트, 모듈 진입점)에는 반드시 문서 주석을 작성한다.
+    stacks: [all]
+  - id: GEN-009
+    rule: 민감 정보(비밀번호, API 키, 시크릿)는 절대 코드에 하드코딩하지 않는다. 환경변수 또는 시크릿 관리 도구를 사용한다.
+    stacks: [all]
+  - id: GEN-010
+    rule: 의존성은 명시적으로 관리한다(requirements.txt, build.gradle, package.json). 암묵적 전역 설치에 의존하지 않는다.
+    stacks: [all]
+
+typescript:
+  - id: TS-001
+    rule: any 타입 사용을 금지한다. 불가피한 경우 unknown을 사용하고 타입 가드를 작성한다.
+    stacks: [typescript]
+  - id: TS-002
+    rule: 인터페이스 네이밍에 I 접두사를 사용하지 않는다.
+    stacks: [typescript]
+  - id: TS-003
+    rule: enum 대신 as const 객체를 사용한다.
+    stacks: [typescript]
+  - id: TS-004
+    rule: API 응답 타입은 별도 타입 파일에 정의한다. 컴포넌트 파일 내부에 인라인으로 선언하지 않는다.
+    stacks: [typescript]
+  - id: TS-005
+    rule: strict 모드를 활성화한다(tsconfig "strict":true). 선택적 체이닝과 nullish 병합 연산자를 적극 활용한다.
+    stacks: [typescript]
+  - id: TS-006
+    rule: 제네릭 타입 파라미터 이름은 T 단독보다 TEntity, TResponse처럼 의미를 드러내는 이름을 사용한다.
+    stacks: [typescript]
+
+react:
+  - id: REACT-001
+    rule: 컴포넌트 파일 하나에 컴포넌트 하나를 원칙으로 한다. 서브 컴포넌트가 필요하면 같은 디렉토리에 분리한다.
+    stacks: [react]
+  - id: REACT-002
+    rule: 페이지 컴포넌트에 비즈니스 로직을 넣지 않는다. 커스텀 훅(use*)으로 분리한다.
+    stacks: [react]
+  - id: REACT-003
+    rule: useEffect의 의존성 배열을 빠뜨리지 않는다. eslint-plugin-react-hooks 규칙을 준수한다.
+    stacks: [react]
+  - id: REACT-004
+    rule: API 호출은 커스텀 훅 또는 별도 서비스 레이어에서 수행한다. JSX 내부에서 직접 fetch하지 않는다.
+    stacks: [react]
+  - id: REACT-005
+    rule: 전역 상태는 최소화한다. 컴포넌트 로컬 상태로 해결 가능한 경우 전역으로 올리지 않는다.
+    stacks: [react]
+  - id: REACT-006
+    rule: Props drilling이 2단계를 초과하면 Context 또는 상태관리 라이브러리 도입을 검토한다.
+    stacks: [react]
+  - id: REACT-007
+    rule: 렌더링 최적화가 필요한 경우에만 useMemo/useCallback을 사용한다. 모든 값과 함수를 메모이제이션하는 것은 오히려 성능을 저하시킨다.
+    stacks: [react]
+  - id: REACT-008
+    rule: 컴포넌트 Props 타입은 interface 또는 type alias로 명시적으로 선언한다. React.FC 제네릭 대신 Props를 직접 구조분해하여 사용한다.
+    stacks: [react]
+  - id: REACT-009
+    rule: 리스트 렌더링 시 배열 인덱스를 key로 사용하지 않는다. 데이터 고유 식별자(id 등)를 key로 사용한다.
+    stacks: [react]
+  - id: REACT-010
+    rule: 이벤트 핸들러 네이밍은 handle* 접두사를 사용한다(handleClick, handleSubmit). Props로 전달할 때는 on* 접두사를 사용한다(onClick, onSubmit).
+    stacks: [react]
+  - id: REACT-011
+    rule: 컴포넌트 파일 구조는 import → 타입 선언 → 컴포넌트 정의 → export 순서를 유지한다. 내부 훅은 컴포넌트 최상단에서 호출한다.
+    stacks: [react]
+  - id: REACT-012
+    rule: 조건부 렌더링에서 단락 평가(&&)를 사용할 때 좌항이 0이나 빈 문자열이 되지 않도록 주의한다. Boolean 명시 변환을 권장한다.
+    stacks: [react]
+  - id: REACT-013
+    rule: 에러 바운더리(ErrorBoundary)를 라우트 단위로 설정한다. 하위 컴포넌트 에러가 전체 앱을 중단시키지 않도록 한다.
+    stacks: [react]
+  - id: REACT-014
+    rule: 비동기 작업의 로딩·성공·에러 상태를 항상 명시적으로 처리한다. undefined 상태를 묵시적으로 로딩 취급하지 않는다.
+    stacks: [react]
+
+tailwind:
+  - id: TW-001
+    rule: 인라인 className이 10개를 초과하면 cva 또는 clsx로 분리한다.
+    stacks: [tailwind]
+  - id: TW-002
+    rule: 반복되는 스타일 조합은 컴포넌트로 추상화한다. 동일한 className 묶음을 여러 곳에 복붙하지 않는다.
+    stacks: [tailwind]
+  - id: TW-003
+    rule: 색상, 간격, 폰트 등 디자인 토큰은 tailwind.config에 정의한다. 임의 값(arbitrary value) 사용을 최소화한다.
+    stacks: [tailwind]
+  - id: TW-004
+    rule: 반응형 클래스는 mobile-first(sm → md → lg) 순서로 작성한다.
+    stacks: [tailwind]
+
+python:
+  - id: PY-001
+    rule: PEP 8을 준수한다. 들여쓰기는 4 spaces, 최대 줄 길이는 88자(Black 기본값)로 한다.
+    stacks: [python]
+  - id: PY-002
+    rule: 타입 힌트를 모든 함수 시그니처에 적용한다. 반환 타입도 명시한다.
+    stacks: [python]
+  - id: PY-003
+    rule: f-string을 문자열 포매팅의 기본으로 사용한다. %-format과 .format()을 혼용하지 않는다.
+    stacks: [python]
+  - id: PY-004
+    rule: 예외는 구체적인 타입으로 처리한다. bare except와 Exception 남용을 금지한다.
+    stacks: [python]
+  - id: PY-005
+    rule: 리스트 컴프리헨션이 2줄을 초과하면 일반 for 루프로 풀어쓴다.
+    stacks: [python]
+  - id: PY-006
+    rule: 클래스 네이밍은 PascalCase, 함수/변수는 snake_case, 상수는 UPPER_SNAKE_CASE를 사용한다.
+    stacks: [python]
+  - id: PY-007
+    rule: 모든 모듈에 __all__을 정의하여 공개 API를 명시한다. 내부 구현은 _ 접두사로 표시한다.
+    stacks: [python]
+  - id: PY-008
+    rule: 컨텍스트 매니저(with 문)를 사용하여 파일, DB 연결, 네트워크 자원을 관리한다. try/finally로 직접 닫는 방식을 지양한다.
+    stacks: [python]
+  - id: PY-009
+    rule: 가변 기본 인자(mutable default argument)를 함수 시그니처에 사용하지 않는다. 기본값이 필요하면 None으로 선언하고 함수 내부에서 초기화한다.
+    stacks: [python]
+  - id: PY-010
+    rule: 로깅은 print가 아닌 logging 모듈을 사용한다. 로그 레벨(DEBUG/INFO/WARNING/ERROR)을 목적에 맞게 구분한다.
+    stacks: [python]
+  - id: PY-011
+    rule: 비동기 코드에서 asyncio.sleep 대신 await asyncio.sleep을 사용한다. 동기 블로킹 함수를 async 함수 내에서 직접 호출하지 않는다.
+    stacks: [python]
+  - id: PY-012
+    rule: dataclass 또는 Pydantic을 사용하여 데이터 구조를 정의한다. 단순 dict를 전달하는 방식으로 도메인 객체를 표현하지 않는다.
+    stacks: [python]
+  - id: PY-013
+    rule: 테스트는 pytest를 사용하고, 픽스처(fixture)로 공통 설정을 분리한다. 테스트 파일은 test_ 접두사, 테스트 함수는 test_ 접두사를 사용한다.
+    stacks: [python]
+  - id: PY-014
+    rule: 패키지 의존성은 pyproject.toml(또는 requirements.txt)로 관리한다. 직접 개발 의존성과 프로덕션 의존성을 분리한다(requirements-dev.txt 또는 [dev] extra).
+    stacks: [python]
+
+fastapi:
+  - id: API-001
+    rule: Router는 도메인 단위로 분리한다. app.py에 직접 엔드포인트를 선언하지 않는다.
+    stacks: [fastapi]
+  - id: API-002
+    rule: 요청/응답 스키마는 Pydantic BaseModel로 정의한다. dict 타입을 그대로 반환하지 않는다.
+    stacks: [fastapi]
+  - id: API-003
+    rule: 비즈니스 로직은 Service 레이어로 분리한다. Router(Controller)는 요청 파싱과 응답 변환만 담당한다.
+    stacks: [fastapi]
+  - id: API-004
+    rule: DB 접근은 Repository 레이어로 분리한다. Service에 ORM 쿼리를 직접 작성하지 않는다.
+    stacks: [fastapi]
+  - id: API-005
+    rule: 의존성 주입은 Depends()를 활용한다. 전역 변수로 인스턴스를 공유하지 않는다.
+    stacks: [fastapi]
+  - id: API-006
+    rule: HTTP 상태 코드를 명시적으로 반환한다. 성공은 200/201, 실패는 4xx/5xx를 상황에 맞게 사용한다.
+    stacks: [fastapi]
+  - id: API-007
+    rule: 민감 정보(DB URL, 시크릿 키 등)는 환경변수로 관리한다. 코드에 하드코딩하지 않는다.
+    stacks: [fastapi]
+  - id: API-008
+    rule: 비동기 엔드포인트(async def)와 동기 엔드포인트(def)를 목적에 맞게 구분한다. CPU 집약적 작업은 run_in_executor로 스레드풀에 위임한다.
+    stacks: [fastapi]
+  - id: API-009
+    rule: 전역 예외 핸들러를 등록하여 모든 HTTPException과 도메인 예외를 일관된 형식으로 변환한다.
+    stacks: [fastapi]
+  - id: API-010
+    rule: 엔드포인트 함수에 response_model을 명시한다. 응답 스키마가 선언되면 불필요한 필드가 자동으로 제외된다.
+    stacks: [fastapi]
+
+java:
+  - id: JAVA-001
+    rule: 클래스·인터페이스는 PascalCase, 메서드·변수는 camelCase, 상수(static final)는 UPPER_SNAKE_CASE를 사용한다.
+    stacks: [java]
+  - id: JAVA-002
+    rule: 클래스 하나에 하나의 책임만 부여한다(SRP). 클래스가 300줄을 넘으면 분리를 검토한다.
+    stacks: [java]
+  - id: JAVA-003
+    rule: 불변 객체를 선호한다. 가변 상태가 필요한 경우에만 setter를 노출하고, 그 외에는 final 필드와 생성자 초기화를 사용한다.
+    stacks: [java]
+  - id: JAVA-004
+    rule: null 반환을 지양한다. Optional<T>를 사용하거나 빈 컬렉션을 반환한다. null 체크 중첩은 설계 문제의 신호다.
+    stacks: [java]
+  - id: JAVA-005
+    rule: 예외는 checked exception보다 unchecked exception(RuntimeException)을 우선 사용한다. checked exception은 복구 가능한 상황에만 한정한다.
+    stacks: [java]
+  - id: JAVA-006
+    rule: 도메인 예외는 커스텀 Exception 클래스로 정의한다. 메시지에 에러 코드(Enum)를 포함시켜 클라이언트가 구체적으로 처리할 수 있도록 한다.
+    stacks: [java]
+  - id: JAVA-007
+    rule: 컬렉션 API와 Stream API를 적극 활용한다. 단순 변환·필터는 for 루프 대신 stream().filter().map().collect()를 사용한다.
+    stacks: [java]
+  - id: JAVA-008
+    rule: 단순 데이터 운반 객체는 Java 16+ record 또는 Lombok @Value를 사용한다. 보일러플레이트 getter/setter/equals/hashCode를 직접 작성하지 않는다.
+    stacks: [java]
+  - id: JAVA-009
+    rule: 인터페이스에 구현을 강제하는 default 메서드는 최소화한다. 구현 로직은 구체 클래스에 위치시킨다.
+    stacks: [java]
+  - id: JAVA-010
+    rule: 문자열 연결은 루프 내에서 + 연산자 대신 StringBuilder를 사용한다. 단순 연결 2~3개는 + 허용.
+    stacks: [java]
+  - id: JAVA-011
+    rule: 리소스(InputStream, Connection 등)는 try-with-resources로 관리한다. 명시적 close() 호출에 의존하지 않는다.
+    stacks: [java]
+  - id: JAVA-012
+    rule: 테스트는 JUnit 5와 Mockito를 표준으로 사용한다. 테스트 메서드명은 한국어 또는 영어 서술문으로 의도를 명확히 표현한다.
+    stacks: [java]
+  - id: JAVA-013
+    rule: 패키지는 기능(feature) 단위로 구성한다(com.company.domain.feature). 계층(controller/service/repository) 단위 패키지 구성보다 도메인 응집도를 우선한다.
+    stacks: [java]
+
+spring:
+  - id: SPR-001
+    rule: Controller → Service → Repository 계층을 엄격히 분리한다. Controller에 비즈니스 로직을, Repository에 비즈니스 쿼리 이외의 로직을 넣지 않는다.
+    stacks: [spring]
+  - id: SPR-002
+    rule: 의존성 주입은 생성자 주입을 사용한다. @Autowired 필드 주입과 setter 주입은 테스트 어려움과 순환 의존 탐지 지연 문제로 사용하지 않는다.
+    stacks: [spring]
+  - id: SPR-003
+    rule: Service 클래스의 공개 메서드에 @Transactional을 명시한다. 읽기 전용 메서드는 @Transactional(readOnly = true)로 최적화한다.
+    stacks: [spring]
+  - id: SPR-004
+    rule: Entity를 API 응답으로 직접 반환하지 않는다. DTO(Data Transfer Object)로 변환하여 반환한다. 도메인 모델이 API 스펙에 묶이는 것을 방지한다.
+    stacks: [spring]
+  - id: SPR-005
+    rule: JPA Entity 설계 시 양방향 연관관계를 최소화한다. 필요한 경우 연관관계 편의 메서드를 제공하고 무한 재귀(toString, JSON 직렬화)를 방지한다.
+    stacks: [spring]
+  - id: SPR-006
+    rule: N+1 문제를 반드시 방지한다. 컬렉션 조회 시 Fetch Join 또는 @EntityGraph를 사용하고, 쿼리 실행 로그를 개발 환경에서 활성화한다.
+    stacks: [spring]
+  - id: SPR-007
+    rule: 글로벌 예외 처리는 @RestControllerAdvice와 @ExceptionHandler로 일원화한다. 각 Controller에 try-catch를 직접 작성하지 않는다.
+    stacks: [spring]
+  - id: SPR-008
+    rule: 설정 값(포트, URL, 임계값 등)은 application.yml에 정의하고 @ConfigurationProperties로 타입 안전하게 바인딩한다. @Value 하드코딩을 지양한다.
+    stacks: [spring]
+  - id: SPR-009
+    rule: 환경별 설정은 Spring Profile(application-dev.yml, application-prod.yml)로 분리한다. 코드에 if (isProd) 분기를 넣지 않는다.
+    stacks: [spring]
+  - id: SPR-010
+    rule: API 버전 관리는 URL 경로(/api/v1/...)로 수행한다. 버전 없이 API를 변경하면 기존 클라이언트가 깨진다.
+    stacks: [spring]
+  - id: SPR-011
+    rule: Spring Security 설정에서 CSRF, CORS, 세션 정책을 명시적으로 선언한다. permitAll()과 authenticated() 범위를 정확히 지정하고 코드 리뷰에서 반드시 검토한다.
+    stacks: [spring]
+  - id: SPR-012
+    rule: 통합 테스트는 @SpringBootTest, 슬라이스 테스트는 @WebMvcTest / @DataJpaTest를 활용한다. 전체 Context 로딩이 필요 없는 단위 테스트에 @SpringBootTest를 남용하지 않는다.
+    stacks: [spring]
+  - id: SPR-013
+    rule: Lazy Loading으로 인한 LazyInitializationException을 방지하기 위해 트랜잭션 범위 밖에서 연관 엔티티에 접근하지 않는다. 필요한 데이터는 서비스 레이어 안에서 모두 로드한다.
+    stacks: [spring]
+  - id: SPR-014
+    rule: QueryDSL 또는 Spring Data JPA Specification을 사용하는 동적 쿼리에서 BooleanBuilder 조건이 3개를 초과하면 별도 Predicate 클래스로 분리한다.
+    stacks: [spring]

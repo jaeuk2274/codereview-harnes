@@ -1,0 +1,21 @@
+{
+  "name": "codereview-harness",
+  "owner": {
+    "name": "jaeuk2274"
+  },
+  "metadata": {
+    "description": "코드리뷰 자동화 파이프라인 플러그인 마켓플레이스",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "codereview",
+      "source": "./plugin",
+      "description": "코드리뷰 자동화 파이프라인. 평가기준 자동 생성, 설계의도 문서화, 근거 기반 코드리뷰를 자동화합니다.",
+      "version": "0.2.0",
+      "license": "MIT",
+      "keywords": ["codereview", "code-review", "pr", "adr"],
+      "skills": "skills/"
+    }
+  ]
+}
